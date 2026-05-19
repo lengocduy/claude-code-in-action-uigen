@@ -5,3 +5,5 @@ node_modules/
 prisma/dev.db
 # Prisma generated client
 src/generated
+# MCP servers
+.playwright-mcp/
