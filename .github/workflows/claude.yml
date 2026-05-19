@@ -28,11 +28,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
-          fetch-depth: 1
+          fetch-depth: 0
       - name: Project setup
         run: |
-          npm run setup
+          npm ci
+          npx prisma generate         # Generate prisma client to interact with DB
+          npx prisma migrate deploy   # Apply pending migrations directly to a database
           npm run dev:daemon
+      - name: Wait for dev server
+        run: npx --yes wait-on -t 60000 http://localhost:3000
       - name: Run Claude Code
         id: claude
         uses: anthropics/claude-code-action@v1
@@ -43,8 +47,5 @@ jobs:
             --model claude-sonnet-4-6
             --max-turns 15
             --allowedTools "Bash(npm:*),Bash(sqlite3:*),mcp__playwright__*"
-            --system-prompt "The project is already set up with all dependencies installed. 
-            The server is already running at localhost:3000. Logs from it are being written to logs.txt. 
-            If needed, you can query the db with the 'sqlite3' cli. 
-            If needed, use the mcp__playwright set of tools to launch a browser and interact with the app."
+            --system-prompt "The project is already set up with all dependencies installed. The server is already running at localhost:3000. Logs from it are being written to logs.txt. If needed, you can query the db with the 'sqlite3' cli. If needed, use the mcp__playwright set of tools to launch a browser and interact with the app."
             --mcp-config '{"playwright": {"command": "npx","args": ["@playwright/mcp@latest","--allowed-origins","localhost:3000;cdn.tailwindcss.com;esm.sh"]}}'
