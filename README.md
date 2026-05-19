@@ -23,6 +23,12 @@ The project runs without an API key — it falls back to a mock provider that re
 npm run setup
 ```
 
+3. Customize your local settings for the Claude code
+
+```bash
+cp .claude/settings.sample.json .claude/settings.local.json
+```
+
 > **Don't run `npm audit fix`.** Dependencies are pinned to specific versions that work together. The vulnerability warnings are cosmetic for a local-only project, and `audit fix` can bump packages past compatible versions and break the app.
 
 This command will:

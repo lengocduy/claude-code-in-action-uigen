@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test *)",
+      "mcp__playwright",
+      "Bash(gh pr *)"
+    ],
+    "deny": []
+  }
+}

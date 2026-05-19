@@ -1,8 +1,10 @@
+# local file
 CLAUDE.local.md
 .env
 node_modules/
 .next/
 prisma/dev.db
+.claude/settings.local.json
 # Prisma generated client
 src/generated
 # MCP servers
